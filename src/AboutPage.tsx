@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
 import { aboutBio, aboutReference, aboutTitle } from './content/about'
 import { yogaContent } from './content/yoga'
+import { ArrowSlide } from './ArrowSlide'
 import { SiteFooter } from './SiteFooter'
 import { WordReveal } from './WordReveal'
 
@@ -44,14 +45,6 @@ const CONTEXTS: Record<AboutContext, Context> = {
     primary: { label: 'See the schedule', path: '/yoga/' },
     secondary: { label: 'Instagram', href: yogaContent.instagram },
   },
-}
-
-function Arrow() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
-      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
 }
 
 /** The two readings of the About page, as a segmented control with one pill that slides between them. */
@@ -204,18 +197,19 @@ export function AboutPage({
                           e.preventDefault()
                           onNavigate(c.primary.path)
                         }}
-                        className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[var(--ink)] px-6 py-2.5 text-[14px] font-medium tracking-[-0.01em] text-[var(--bg)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(17,17,16,0.6)]"
+                        className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[var(--ink)] px-6 py-2.5 text-[14px] font-medium tracking-[-0.01em] text-[var(--bg)]"
                       >
                         {c.primary.label}
-                        <Arrow />
+                        <ArrowSlide />
                       </a>
                       <a
                         href={c.secondary.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center rounded-full border border-[var(--line-strong)] px-6 py-2.5 text-[14px] font-medium tracking-[-0.01em] text-[var(--ink)] transition-colors duration-300 hover:bg-[var(--surface)]"
+                        className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[var(--line-strong)] px-6 py-2.5 text-[14px] font-medium tracking-[-0.01em] text-[var(--ink)]"
                       >
                         {c.secondary.label}
+                        <ArrowSlide />
                       </a>
                     </motion.div>
                   </motion.div>

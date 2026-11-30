@@ -1,4 +1,5 @@
 import { Fragment, useMemo, type CSSProperties } from 'react'
+import { ArrowSlide } from './ArrowSlide'
 import { formatClassTimeRange, formatLocationLabel, type YogaClass } from './lib/schedule'
 
 const TZ = 'America/Los_Angeles'
@@ -71,21 +72,6 @@ const monthDay = (d: Date) =>
   new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(d)
 const longDay = (d: Date) =>
   new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(d)
-
-/** An up-right arrow that slides out toward the corner on hover while a fresh one glides in behind it. Plays once, on hover-in only. */
-function ArrowSlide() {
-  const icon = (
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden className="block">
-      <path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-  return (
-    <span aria-hidden className="arrow-slide relative block h-4 w-4 shrink-0 overflow-hidden">
-      <span className="arrow-out">{icon}</span>
-      <span className="arrow-in">{icon}</span>
-    </span>
-  )
-}
 
 function ClassChip({ item, alignRight }: { item: YogaClass; alignRight: boolean }) {
   const tone = toneOf(item.studio)
