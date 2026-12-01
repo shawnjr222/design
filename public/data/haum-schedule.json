@@ -1,6 +1,16 @@
 {
-  "fetchedAt": "2026-11-30T04:00:19.769Z",
+  "fetchedAt": "2026-12-01T06:42:40.161Z",
   "source": "walla",
   "staffId": "153339",
-  "classes": []
+  "classes": [
+    {
+      "id": "haum-6190065",
+      "title": "Vinyasa Flow",
+      "start": "2026-12-02T00:30:00.000Z",
+      "end": "2026-12-02T01:45:00.000Z",
+      "location": "Haight-ashbury",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2026-12-01"
+    }
+  ]
 }
