@@ -1,6 +1,16 @@
 {
-  "fetchedAt": "2026-12-02T04:07:58.942Z",
+  "fetchedAt": "2026-12-04T05:28:57.618Z",
   "source": "walla",
   "staffId": "153339",
-  "classes": []
+  "classes": [
+    {
+      "id": "haum-6190839",
+      "title": "Slow Flow + Meditation",
+      "start": "2026-12-07T00:30:00.000Z",
+      "end": "2026-12-07T01:45:00.000Z",
+      "location": "Haight-ashbury",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2026-12-06"
+    }
+  ]
 }
