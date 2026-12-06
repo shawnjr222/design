@@ -29,7 +29,7 @@ function columns(mode: Mode): { title: string; links: FooterLink[] }[] {
   }
   return [
     {
-      title: 'Reading',
+      title: 'Current read',
       links: yogaContent.reading.map((t) => ({ label: t.label, href: t.href, external: true })),
     },
     {
