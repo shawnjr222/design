@@ -8,6 +8,8 @@ export type Project = {
   image: string
   /** Descriptive alt text for the media. */
   alt: string
+  /** Optional corner ribbon over the media (for example an award). Opens its own link. */
+  badge?: { label: string; href: string }
   /** Loop video/Lottie media. Defaults to false (play once). */
   loop?: boolean
   /** Download this video completely during the intro (blocks the loader) instead of warming it in the background. */
@@ -49,6 +51,7 @@ export const projects: Project[] = [
     url: 'https://www.copingwithcapitalism.com',
     image: '/assets/CopingWithCapitalism.mp4',
     alt: 'Coping with Capitalism community publication, website and branding',
+    badge: { label: 'Awwwards Nominee', href: 'https://www.awwwards.com/sites/coping-with-capitalism' },
     loop: true,
   },
   {

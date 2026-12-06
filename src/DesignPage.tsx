@@ -20,6 +20,41 @@ type Props = {
 }
 
 /** One work row: its text and media enter together, after the hero text. */
+/**
+ * Diagonal corner ribbon over a project's media. Colours and the W. mark are borrowed from Awwwards' own site badge.
+ * It sits inside the row's link, so it is a span acting as a link (nested anchors are invalid HTML).
+ */
+function AwardRibbon({ label, href }: { label: string; href: string }) {
+  const open = () => window.open(href, '_blank', 'noopener,noreferrer')
+  return (
+    <div className="pointer-events-none absolute right-0 top-0 z-10 h-[116px] w-[116px] overflow-hidden">
+      <span
+        role="link"
+        tabIndex={0}
+        aria-label={`${label} (opens Awwwards)`}
+        onClick={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          open()
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            e.stopPropagation()
+            open()
+          }
+        }}
+        className="pointer-events-auto absolute right-[-46px] top-[24px] flex w-[196px] rotate-45 cursor-pointer items-center justify-center gap-1.5 bg-[#5ABDB2] py-[6px] text-[10px] font-semibold uppercase leading-none tracking-[0.08em] text-white shadow-[0_2px_6px_rgba(0,0,0,0.18)] transition-[filter] duration-200 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+      >
+        <svg aria-hidden="true" viewBox="17 16 24 17" className="h-[11px] w-[16px] fill-current">
+          <path d="M35.481 16.926l-4.782 14.969h-3.266l-2.584-9.682-2.584 9.682h-3.268l-4.781-14.969h3.713l2.673 10.276 2.524-10.276h3.445l2.524 10.276 2.674-10.276zM37.979 27.083c1.426 0 2.495 1.068 2.495 2.495 0 1.425-1.069 2.495-2.495 2.495-1.425 0-2.495-1.07-2.495-2.495-.001-1.427 1.07-2.495 2.495-2.495" />
+        </svg>
+        {label}
+      </span>
+    </div>
+  )
+}
+
 function ProjectRow({
   project,
   index,
@@ -76,6 +111,7 @@ function ProjectRow({
               revealDelay={delay > 0 ? delay + 0.2 : 0}
               className="absolute inset-0 h-full w-full"
             />
+            {project.badge && <AwardRibbon label={project.badge.label} href={project.badge.href} />}
           </div>
         </a>
       </motion.div>
