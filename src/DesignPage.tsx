@@ -20,7 +20,6 @@ type Props = {
   onNavigate?: (path: string) => void
 }
 
-/** One work row: its text and media enter together, after the hero text. */
 /**
  * Award bar along the bottom edge of a project's media. Teal and the W. mark are borrowed from Awwwards' own badge.
  * The media's rounded corners clip it. It sits inside the row's link, so it is a span acting as a link (nested anchors are invalid HTML).
@@ -59,37 +58,7 @@ function AwardBar({ label, href }: { label: string; href: string }) {
   )
 }
 
-function AwardRibbon({ label, href }: { label: string; href: string }) {
-  const open = () => window.open(href, '_blank', 'noopener,noreferrer')
-  return (
-    <div className="pointer-events-none absolute right-0 top-0 z-10 h-[150px] w-[150px] overflow-hidden">
-      <span
-        role="link"
-        tabIndex={0}
-        aria-label={`${label} (opens Awwwards)`}
-        onClick={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          open()
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            e.stopPropagation()
-            open()
-          }
-        }}
-        className="pointer-events-auto absolute right-[-52px] top-[45px] flex w-[220px] rotate-45 cursor-pointer items-center justify-center gap-1.5 bg-[#5ABDB2] py-[6px] text-[10px] font-semibold uppercase leading-none tracking-[0.08em] text-white shadow-[0_2px_6px_rgba(0,0,0,0.18)] transition-[filter] duration-200 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-      >
-        <svg aria-hidden="true" viewBox="13.5 16.4 27.5 16" className="h-[10px] w-[17px] shrink-0 overflow-visible fill-current">
-          <path d="M35.481 16.926l-4.782 14.969h-3.266l-2.584-9.682-2.584 9.682h-3.268l-4.781-14.969h3.713l2.673 10.276 2.524-10.276h3.445l2.524 10.276 2.674-10.276zM37.979 27.083c1.426 0 2.495 1.068 2.495 2.495 0 1.425-1.069 2.495-2.495 2.495-1.425 0-2.495-1.07-2.495-2.495-.001-1.427 1.07-2.495 2.495-2.495" />
-        </svg>
-        {label}
-      </span>
-    </div>
-  )
-}
-
+/** One work row: its text and media enter together, after the hero text. */
 function ProjectRow({
   project,
   index,
