@@ -29,8 +29,8 @@ function columns(mode: Mode): { title: string; links: FooterLink[] }[] {
   }
   return [
     {
-      title: 'Where I teach',
-      links: yogaContent.teaching.map((t) => ({ label: t.label, href: t.href, external: true })),
+      title: 'Reading',
+      links: yogaContent.reading.map((t) => ({ label: t.label, href: t.href, external: true })),
     },
     {
       title: 'Guided by',
@@ -57,53 +57,48 @@ export function SiteFooter({
   return (
     <footer className="page-pad-x pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <div className={`mx-auto max-w-[1120px] border-t border-[var(--line)] ${minimal ? 'pt-5 sm:pt-6' : 'pt-10 sm:pt-12'}`}>
-        {/* The three columns are spread with equal space between them, so the middle one is always centred
-            between the first and the last. The last column and "Made with" share one fixed width,
-            both flush right, so their left edges line up at every screen size. */}
-        {!minimal && (
-        <div className="flex items-start justify-between gap-x-4">
-          {cols.map((col, i) => {
-            const last = i === cols.length - 1
-            return (
-            <nav
-              key={col.title}
-              aria-label={col.title}
-              className={last ? 'w-28 shrink-0' : 'min-w-0'}
-            >
-              <p className={`mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] sm:text-[11px] sm:tracking-[0.2em]`}>
-                {col.title}
-              </p>
-              <ul className="flex flex-col gap-2">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      onClick={
-                        link.internal && onNavigate
-                          ? (e) => {
-                              e.preventDefault()
-                              onNavigate(link.href)
-                            }
-                          : undefined
-                      }
-                      className="text-[14px] leading-snug text-[var(--ink)] transition-opacity duration-300 hover:opacity-60 sm:text-[15px]"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            )
-          })}
-        </div>
+        {/* One grid for the link columns and the copyright row. The three tracks size to their content and the
+            spare width is shared equally between them, so the gaps match and the last column ends flush with the
+            page margin. "Made with" sits in the last track, so its left edge lines up with the last column. */}
+        {!minimal ? (
+          <div className="grid grid-cols-[auto_auto_auto] items-start justify-between gap-x-4">
+            {cols.map((col) => (
+              <nav key={col.title} aria-label={col.title} className="min-w-0">
+                <p className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] sm:text-[11px] sm:tracking-[0.2em]">
+                  {col.title}
+                </p>
+                <ul className="flex flex-col gap-2">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        onClick={
+                          link.internal && onNavigate
+                            ? (e) => {
+                                e.preventDefault()
+                                onNavigate(link.href)
+                              }
+                            : undefined
+                        }
+                        className="text-[14px] leading-snug text-[var(--ink)] transition-opacity duration-300 hover:opacity-60 sm:text-[15px]"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+            <p className="col-span-2 mt-14 whitespace-nowrap text-[13px] text-[var(--muted)] sm:mt-20">© 2026 Shawn Jr</p>
+            <p className="mt-14 whitespace-nowrap text-[13px] text-[var(--muted)] sm:mt-20">Made with 🤎</p>
+          </div>
+        ) : (
+          <div className="flex items-start justify-between gap-x-4 text-[13px] text-[var(--muted)]">
+            <p className="whitespace-nowrap">© 2026 Shawn Jr</p>
+            <p className="whitespace-nowrap">Made with 🤎</p>
+          </div>
         )}
-
-        <div className={`flex items-start justify-between gap-x-4 text-[13px] text-[var(--muted)] ${minimal ? '' : 'mt-14 sm:mt-20'}`}>
-          <p className="whitespace-nowrap">© 2026 Shawn Jr</p>
-          <p className="w-28 shrink-0 whitespace-nowrap">Made with 🤎</p>
-        </div>
       </div>
     </footer>
   )

@@ -6,6 +6,10 @@ export const yogaContent = {
     { label: 'Arise', href: 'https://www.arise.yoga/' },
     { label: 'HAUM', href: 'https://www.haumstudios.com/' },
   ],
+  /** The footer's "Reading" column. */
+  reading: [
+    { label: 'Yoga Sutras', href: 'https://archive.org/details/yogasutrasofpata0000satc/mode/2up' },
+  ],
   teachers: [
     { label: 'Martin Scott', href: 'https://www.martinyoga.com' },
     { label: 'Ro Grace', href: 'https://youropeah.wixsite.com/europagrace' },
