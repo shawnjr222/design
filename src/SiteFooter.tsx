@@ -14,7 +14,7 @@ function columns(mode: Mode): { title: string; links: FooterLink[] }[] {
         title: 'Featured in',
         links: aboutReference.featured
           .filter((f) => f.label !== 'Cofolios')
-          .slice(0, 5)
+          .slice(0, 6)
           .map((f) => ({ label: f.label, href: f.href, external: true })),
       },
       {

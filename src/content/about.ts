@@ -12,7 +12,7 @@ export const aboutReference = {
     "Outside of work, Shawn explores the intersection of AI and design through personal projects. When he's not doing that, you'll find him teaching yoga (500 RYT), training jiu jitsu (blue belt), or spending time with his dog (Frankie, a 6yr old cockapoo).",
   ],
   featured: [
-    { label: 'Awwwards', href: 'https://www.awwwards.com/sites/coping-with-capitalism' },
+    { label: 'Awwwards', href: 'https://www.awwwards.com' },
     { label: 'Bestfolios', href: 'https://www.bestfolios.com/home' },
     { label: 'Cofolios', href: 'https://www.cofolios.com' },
     { label: 'Case Study Club', href: 'https://www.casestudy.club' },
