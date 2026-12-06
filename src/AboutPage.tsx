@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
 import { aboutBio, aboutReference, aboutTitle } from './content/about'
 import { yogaContent } from './content/yoga'
+import { portfolioMailto } from './content/contact'
 import { ArrowSlide } from './ArrowSlide'
 import { SiteFooter } from './SiteFooter'
 import { WordReveal } from './WordReveal'
@@ -19,7 +20,8 @@ type Context = {
   photoClass: string
   title: string
   bio: string
-  primary: { label: string; path: string }
+  /** An internal page (`path`) or an outside link such as a mailto (`href`). */
+  primary: { label: string; path?: string; href?: string }
   secondary: Link
 }
 
@@ -32,7 +34,7 @@ const CONTEXTS: Record<AboutContext, Context> = {
     photoClass: 'object-[50%_22%]',
     title: aboutTitle,
     bio: aboutBio,
-    primary: { label: 'See the work', path: '/' },
+    primary: { label: 'Request portfolio', href: portfolioMailto },
     secondary: { label: 'LinkedIn', href: aboutReference.links[0].href },
   },
   yoga: {
@@ -192,8 +194,9 @@ export function AboutPage({
 
                     <motion.div variants={line} initial={lineStart} className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8">
                       <a
-                        href={c.primary.path}
+                        href={c.primary.href ?? c.primary.path}
                         onClick={(e) => {
+                          if (c.primary.href || !c.primary.path) return
                           e.preventDefault()
                           onNavigate(c.primary.path)
                         }}
