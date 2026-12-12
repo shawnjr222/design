@@ -8,7 +8,7 @@ export const yogaContent = {
   ],
   /** The footer's "Current read" column. */
   reading: [
-    { label: 'Yoga Sutras', href: 'https://archive.org/details/yogasutrasofpata0000satc/mode/2up' },
+    { label: 'The Upanishads', href: 'https://archive.org/details/upanishads01ml/page/n7/mode/2up' },
   ],
   teachers: [
     { label: 'Martin Scott', href: 'https://www.martinyoga.com' },
