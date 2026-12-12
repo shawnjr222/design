@@ -1,6 +1,88 @@
 {
-  "fetchedAt": "2026-12-07T01:59:37.590Z",
+  "fetchedAt": "2026-12-12T07:37:49.664Z",
   "source": "walla",
   "staffId": "153339",
-  "classes": []
+  "classes": [
+    {
+      "id": "haum-6177040",
+      "title": "Flow + Restore",
+      "start": "2026-12-14T00:30:00.000Z",
+      "end": "2026-12-14T01:45:00.000Z",
+      "location": "Mission",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2026-12-13"
+    },
+    {
+      "id": "haum-8617938",
+      "title": "Flow + Restore",
+      "start": "2026-12-21T00:30:00.000Z",
+      "end": "2026-12-21T01:45:00.000Z",
+      "location": "Mission",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2026-12-20"
+    },
+    {
+      "id": "haum-8617939",
+      "title": "Flow + Restore",
+      "start": "2026-12-28T00:30:00.000Z",
+      "end": "2026-12-28T01:45:00.000Z",
+      "location": "Mission",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2026-12-27"
+    },
+    {
+      "id": "haum-8617940",
+      "title": "Flow + Restore",
+      "start": "2027-01-04T00:30:00.000Z",
+      "end": "2027-01-04T01:45:00.000Z",
+      "location": "Mission",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2027-01-03"
+    },
+    {
+      "id": "haum-8617941",
+      "title": "Flow + Restore",
+      "start": "2027-01-11T00:30:00.000Z",
+      "end": "2027-01-11T01:45:00.000Z",
+      "location": "Mission",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2027-01-10"
+    },
+    {
+      "id": "haum-8617942",
+      "title": "Flow + Restore",
+      "start": "2027-01-18T00:30:00.000Z",
+      "end": "2027-01-18T01:45:00.000Z",
+      "location": "Mission",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2027-01-17"
+    },
+    {
+      "id": "haum-8617943",
+      "title": "Flow + Restore",
+      "start": "2027-01-25T00:30:00.000Z",
+      "end": "2027-01-25T01:45:00.000Z",
+      "location": "Mission",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2027-01-24"
+    },
+    {
+      "id": "haum-8617944",
+      "title": "Flow + Restore",
+      "start": "2027-02-01T00:30:00.000Z",
+      "end": "2027-02-01T01:45:00.000Z",
+      "location": "Mission",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2027-01-31"
+    },
+    {
+      "id": "haum-8617945",
+      "title": "Flow + Restore",
+      "start": "2027-02-08T00:30:00.000Z",
+      "end": "2027-02-08T01:45:00.000Z",
+      "location": "Mission",
+      "studio": "HAUM",
+      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2027-02-07"
+    }
+  ]
 }
