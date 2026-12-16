@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T08:42:00.708Z",
+  "fetchedAt": "2026-12-16T22:16:47.487Z",
   "source": "walla",
   "staffId": "153339",
   "classes": [
@@ -11,15 +11,6 @@
       "location": "Mission",
       "studio": "HAUM",
       "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2026-12-20"
-    },
-    {
-      "id": "haum-8617939",
-      "title": "Flow + Restore",
-      "start": "2026-12-28T00:30:00.000Z",
-      "end": "2026-12-28T01:45:00.000Z",
-      "location": "Mission",
-      "studio": "HAUM",
-      "signupUrl": "https://www.haumstudios.com/schedule?instructorId=153339&date=2026-12-27"
     },
     {
       "id": "haum-8617940",
