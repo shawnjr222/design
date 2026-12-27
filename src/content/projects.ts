@@ -85,4 +85,15 @@ export const projects: Project[] = [
     image: '/assets/Uber.mp4',
     alt: 'Uber driver Offer Card design shipped across 71 countries',
   },
+  {
+    id: 8,
+    title: 'Alchora',
+    role: 'Designer and maker',
+    years: '2026',
+    description: 'A music tool I designed and built. Find loops in a song, play them on pads and arrange a beat.',
+    url: 'https://alchora.xyz',
+    image: '/assets/Alchora.mp4',
+    alt: 'Alchora on a phone: picking a loop in a song, chopping it onto 16 pads, and arranging it into a beat',
+    loop: true,
+  },
 ]

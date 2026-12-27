@@ -20,14 +20,14 @@ export function ReadyReveal({
   className?: string
   children: ReactNode
 }) {
-  const { ref, show, delay: wait } = useReadyReveal<HTMLDivElement>(ready, delay, amount)
+  const { ref, show, passed, delay: wait } = useReadyReveal<HTMLDivElement>(ready, delay, amount)
   return (
     <motion.div
       ref={ref}
       className={className}
       initial={{ opacity: 0, y }}
       animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration: 1, ease, delay: wait }}
+      transition={passed ? { duration: 0 } : { duration: 1, ease, delay: wait }}
     >
       {children}
     </motion.div>

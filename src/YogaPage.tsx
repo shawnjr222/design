@@ -1,17 +1,15 @@
-import { Fragment, useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import { yogaContent } from './content/yoga'
+import { useEffect, useState } from 'react'
 import {
   warmUpcomingClasses,
   type YogaClass,
 } from './lib/schedule'
-import { WordReveal } from './WordReveal'
+import { Statement } from './Statement'
+import { Painting } from './painting/Painting'
+import { yogaStatement } from './content/story'
 import { SiteFooter } from './SiteFooter'
 import { ClassCalendar } from './ClassCalendar'
 import { ReadyReveal } from './ReadyReveal'
 
-
-const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 type Props = {
   ready: boolean
@@ -54,60 +52,18 @@ export function YogaPage({ ready, onNavigate }: Props) {
 
   return (
     <>
-      <section className="relative min-h-[46svh] sm:min-h-[56svh] lg:min-h-[62svh] flex flex-col justify-end page-pad-x pt-28 sm:pt-32 pb-10 sm:pb-14">
-        <div className="mx-auto w-full max-w-[1120px]">
-          <motion.p
-            initial={{ opacity: 0, y: 36 }}
-            animate={ready ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: 0.08, ease }}
-            className="mb-3 sm:mb-4 text-[clamp(1rem,2.8vw,1.2rem)] leading-[1.55] text-[var(--muted)]"
-          >
-            Based in {yogaContent.location} <span aria-hidden="true" className="ml-[0.3em]">🌁</span>
-          </motion.p>
-
-          <h1 className="max-w-[18ch] text-[clamp(2.1rem,7vw,5.25rem)] font-medium leading-[1.12] tracking-[-0.045em]">
-            <WordReveal
-              text={yogaContent.headline}
-              ready={ready}
-              delay={0.18}
-            />
-          </h1>
-
-          <div className="mt-4 sm:mt-5 max-w-[32rem]">
-            <motion.p
-              initial={{ opacity: 0, y: 40 }}
-              animate={ready ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.05, delay: 0.72, ease }}
-              className="text-[clamp(1rem,2.8vw,1.2rem)] leading-[1.55] text-[var(--muted)]"
-            >
-              Currently teaching at{' '}
-              {yogaContent.teaching.map((studio, i) => (
-                <Fragment key={studio.href}>
-                  <a
-                    href={studio.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-[var(--line-strong)] underline-offset-[3px] text-[var(--muted)] transition-colors duration-300 hover:text-black hover:decoration-black"
-                  >
-                    {studio.label}
-                  </a>
-                  {i < yogaContent.teaching.length - 2 && ', '}
-                  {i === yogaContent.teaching.length - 2 &&
-                    (yogaContent.teaching.length > 2 ? ', and ' : ' and ')}
-                </Fragment>
-              ))}
-              .
-            </motion.p>
-
-          </div>
-
+      <section className="page-pad-x pb-14 pt-28 sm:pb-20 sm:pt-36">
+        <div className="mx-auto max-w-[1120px]">
+          <Statement {...yogaStatement} ready={ready} />
+          <ReadyReveal ready={ready} delay={0.6} y={36} amount={0.05} className="mt-9 sm:mt-12">
+            <Painting look="yoga" />
+          </ReadyReveal>
         </div>
       </section>
 
-
       <section id="schedule" className="page-pad-x pt-6 sm:pt-8 pb-12 sm:pb-16">
         <ReadyReveal ready={ready} delay={1.2} y={36} amount={0.04} className="mx-auto max-w-[1120px]">
-          <p className="mb-2.5 sm:mb-3 text-[11px] sm:text-[12px] tracking-[0.2em] uppercase text-[var(--muted)]">Upcoming schedule</p>
+          <h2 className="mb-3.5 text-[clamp(1.7rem,3vw,2.4rem)] font-medium leading-[1.1] tracking-[-0.04em] sm:mb-4">Upcoming schedule</h2>
 
           {status === 'loading' && (
             <p className="text-[15px] text-[var(--muted)] py-8 border-t border-[var(--line)]">

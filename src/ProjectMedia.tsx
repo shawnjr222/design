@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Lottie, LottieSubscription, type LottieHandle } from 'lottie-react'
+import { usePassed } from './usePassed'
 import { getCachedLottie, getCachedVideo } from './lib/preload'
 
 type Props = {
@@ -100,7 +101,9 @@ function useNearViewport(peek = false) {
     }
   }, [peek])
 
-  return { ref, revealed, inView }
+  // Mostly gone off the top still counts as passed: below this much showing it would not have revealed anyway.
+  const passed = usePassed(ref, 0.44)
+  return { ref, revealed: revealed || passed, passed, inView }
 }
 
 export function ProjectMedia({
@@ -157,7 +160,7 @@ function LottieMedia({
   const lottieRef = useRef<LottieHandle>(null)
   const cached = getCachedLottie(src)
   const [ready, setReady] = useState(Boolean(cached))
-  const { ref, revealed, inView } = useNearViewport(peek)
+  const { ref, revealed, passed, inView } = useNearViewport(peek)
   const startedRef = useRef(false)
   const show = ready && revealed && reveal
 
@@ -184,7 +187,7 @@ function LottieMedia({
       className={`${className ?? ''} origin-center overflow-hidden rounded-[1rem]`}
       initial={landHidden}
       animate={show ? landVisible : landHidden}
-      transition={{ ...landTransition, delay: revealDelay }}
+      transition={passed ? { duration: 0 } : { ...landTransition, delay: revealDelay }}
     >
       <Lottie
         lottieRef={lottieRef}
@@ -224,7 +227,7 @@ function VideoMedia({
   revealDelay: number
 }) {
   const cachedSrc = getCachedVideo(src)
-  const { ref, revealed, inView } = useNearViewport(peek)
+  const { ref, revealed, passed, inView } = useNearViewport(peek)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   // Safari decides whether a video may autoplay from its muted attribute, and React only sets the property
@@ -267,6 +270,20 @@ function VideoMedia({
     video.addEventListener('ended', onEnded)
     return () => video.removeEventListener('ended', onEnded)
   }, [loop])
+
+  // Play-once media that has been scrolled past goes to its last frame, so it is finished on the way back up.
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !passed || loop || endedRef.current) return
+    endedRef.current = true
+    const finish = () => {
+      video.pause()
+      video.currentTime = Math.max(0, video.duration - 0.04)
+    }
+    if (video.readyState >= 1) finish()
+    else video.addEventListener('loadedmetadata', finish, { once: true })
+    return () => video.removeEventListener('loadedmetadata', finish)
+  }, [passed, loop])
 
   useEffect(() => {
     const video = videoRef.current
@@ -326,7 +343,7 @@ function VideoMedia({
       className={`${className ?? ''} origin-center overflow-hidden rounded-[1rem]`}
       initial={landHidden}
       animate={revealed && reveal ? landVisible : landHidden}
-      transition={{ ...landTransition, delay: revealDelay }}
+      transition={passed ? { duration: 0 } : { ...landTransition, delay: revealDelay }}
     >
       <video
         ref={videoRef}

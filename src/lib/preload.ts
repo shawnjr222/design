@@ -1,6 +1,4 @@
 import { projects } from '../content/projects'
-import { aboutReference } from '../content/about'
-import { yogaContent } from '../content/yoga'
 import { warmUpcomingClasses } from './schedule'
 
 function isLottie(src: string) {
@@ -12,13 +10,9 @@ function isVideo(src: string) {
 }
 
 /** Raster/GIF media rendered via <img>. */
-export const SITE_IMAGES = [
-  aboutReference.photo,
-  yogaContent.about.photo,
-  ...projects
-    .map((p) => p.image)
-    .filter((src) => !isLottie(src) && !isVideo(src)),
-] as const
+export const SITE_IMAGES = projects
+  .map((p) => p.image)
+  .filter((src) => !isLottie(src) && !isVideo(src))
 
 /** Video media warmed in the background (does not block intro). */
 export const SITE_VIDEOS = projects

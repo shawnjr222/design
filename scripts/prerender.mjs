@@ -104,6 +104,9 @@ write(
   ),
 )
 
+// The old About address still works: it is the home page, which opens About over itself.
+write(join(dist, 'about', 'index.html'), pages['/'])
+
 // 2) sitemap
 const today = new Date().toISOString().slice(0, 10)
 write(

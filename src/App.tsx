@@ -12,28 +12,20 @@ import { applyNotFoundSeo, applySeo, normalizePath, routeForPath } from './lib/s
 import type { RouteKey } from './lib/seo'
 import { preloadSiteAssets } from './lib/preload'
 import { IntroName } from './IntroName'
-import { AboutPage } from './AboutPage'
-import type { AboutContext } from './AboutPage'
-import { SiteNav } from './SiteNav'
-import type { NavKey } from './SiteNav'
+import { CornerNav } from './CornerNav'
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
 const INTRO_ANIM_MS = 1500
 
+/** About used to be a page. Its old address, with ?for=yoga for the other side, opens the window over that page instead. */
+function askedForAbout() {
+  return normalizePath(window.location.pathname) === '/about/'
+}
+
 /** Current URL as a route key, or null when it matches no page (404). */
 function currentRoute(): RouteKey | null {
+  if (askedForAbout()) return new URLSearchParams(window.location.search).get('for') === 'yoga' ? '/yoga/' : '/'
   return routeForPath(window.location.pathname)
-}
-
-/** Which tab of the top nav is lit for a route (404 keeps Design lit). */
-function navFor(route: RouteKey | null): NavKey {
-  return route === '/yoga/' ? 'yoga' : route === '/about/' ? 'about' : 'design'
-}
-
-/** The About page opens on Design, unless a link asks for the other side in the address (?for=yoga). */
-function initialAboutContext(): AboutContext {
-  const asked = new URLSearchParams(window.location.search).get('for')
-  return asked === 'yoga' ? 'yoga' : 'design'
 }
 
 function Intro({
@@ -155,9 +147,8 @@ function App() {
   const reduceMotion = useReducedMotion() ?? false
   const [introDone, setIntroDone] = useState(reduceMotion)
   const [ready, setReady] = useState(reduceMotion)
-  const [hoveredId, setHoveredId] = useState<number | null>(null)
   const [route, setRoute] = useState<RouteKey | null>(currentRoute)
-  const [aboutContext, setAboutContext] = useState<AboutContext>(initialAboutContext)
+  const [openAbout] = useState(askedForAbout)
 
   const navigate = (path: string) => {
     const next = routeForPath(path)
@@ -165,27 +156,14 @@ function App() {
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
       return
     }
-    // About always opens on Design.
-    if (next === '/about/') setAboutContext('design')
-    window.history.pushState({}, '', next === '/about/' ? '/about/?for=design' : path)
+    window.history.pushState({}, '', path)
     setRoute(next)
-    setHoveredId(null)
     // The scroll back to the top happens once the old page has faded out (see onExitComplete),
     // so the new page's load-in plays at the top of the screen where it can be seen.
   }
 
-  // Changing the side of the About page keeps the address in step, so a link opens on the same side.
-  const changeAboutContext = (next: AboutContext) => {
-    setAboutContext(next)
-    window.history.replaceState({}, '', `/about/?for=${next}`)
-  }
-
   useEffect(() => {
-    const onPop = () => {
-      setRoute(currentRoute())
-      const asked = new URLSearchParams(window.location.search).get('for')
-      if (asked === 'yoga' || asked === 'design') setAboutContext(asked)
-    }
+    const onPop = () => setRoute(currentRoute())
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
@@ -197,6 +175,11 @@ function App() {
     if (route && normalizePath(window.location.pathname) !== route) {
       window.history.replaceState({}, '', route)
     }
+  }, [route])
+
+  // The highlight color follows the page's painting (index.css).
+  useEffect(() => {
+    document.documentElement.dataset.page = route === '/yoga/' ? 'yoga' : 'design'
   }, [route])
 
   useEffect(() => {
@@ -233,8 +216,12 @@ function App() {
       </AnimatePresence>
 
       <div className="relative z-10 min-h-screen text-[var(--ink)]">
-        {/* The glass top nav: Design, Yoga, About. It stays put at every width and scroll speed. */}
-        <SiteNav active={navFor(route)} ready={ready} onNavigate={navigate} />
+        <CornerNav
+          active={route === '/yoga/' ? 'yoga' : 'design'}
+          ready={ready}
+          openAbout={openAbout}
+          onNavigate={navigate}
+        />
 
         <AnimatePresence
           mode="wait"
@@ -249,26 +236,15 @@ function App() {
           >
             {route === null ? (
               <NotFoundPage onNavigate={navigate} />
-            ) : route === '/about/' ? (
-              <AboutPage
-                ready={ready}
-                context={aboutContext}
-                onContextChange={changeAboutContext}
-                onNavigate={navigate}
-              />
-            ) : route === '/' ? (
-              <DesignPage
-                ready={ready}
-                hoveredId={hoveredId}
-                onHover={setHoveredId}
-                onNavigate={navigate}
-              />
-            ) : (
+            ) : route === '/yoga/' ? (
               <YogaPage ready={ready} onNavigate={navigate} />
+            ) : (
+              <DesignPage ready={ready} onNavigate={navigate} />
             )}
           </motion.div>
         </AnimatePresence>
       </div>
+
     </>
   )
 }
