@@ -87,7 +87,7 @@ export const projects: Project[] = [
     title: 'Alchora',
     role: 'Creator',
     years: '2026',
-    description: 'A music tool I designed and built. Find loops in a song, play them on pads and arrange a beat.',
+    description: 'Created a music tool that finds the loops in a song, making it easier to chop, play and arrange a beat right in the browser.',
     url: 'https://alchora.xyz',
     image: '/assets/Alchora.mp4',
     alt: 'Alchora on a phone: picking a loop in a song, chopping it onto 16 pads, and arranging it into a beat',
