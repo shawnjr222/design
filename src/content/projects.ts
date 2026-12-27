@@ -85,7 +85,7 @@ export const projects: Project[] = [
   {
     id: 8,
     title: 'Alchora',
-    role: 'Designer and maker',
+    role: 'Creator',
     years: '2026',
     description: 'A music tool I designed and built. Find loops in a song, play them on pads and arrange a beat.',
     url: 'https://alchora.xyz',
