@@ -1,6 +1,6 @@
 import { ProjectMedia } from './ProjectMedia'
 import { ReadyReveal } from './ReadyReveal'
-import { Painting } from './painting/Painting'
+import { HeroPainting } from './HeroPainting'
 import { SiteFooter } from './SiteFooter'
 import { Statement } from './Statement'
 import { designStatement } from './content/story'
@@ -58,9 +58,7 @@ export function DesignPage({ ready, onNavigate }: { ready: boolean; onNavigate: 
         </div>
       </section>
       <section className="page-pad-x pb-20 sm:pb-28">
-        <ReadyReveal ready={ready} delay={0.5} y={36} amount={0.05} className="mx-auto max-w-[1120px]">
-          <Painting look="design" />
-        </ReadyReveal>
+        <HeroPainting look="design" ready={ready} delay={0.5} className="mx-auto max-w-[1120px]" />
       </section>
       <Cards title="Roles" items={ROLES} ready={ready} />
       <Cards title="Projects" items={PROJECTS} ready={ready} />

@@ -4,7 +4,7 @@ import {
   type YogaClass,
 } from './lib/schedule'
 import { Statement } from './Statement'
-import { Painting } from './painting/Painting'
+import { HeroPainting } from './HeroPainting'
 import { yogaStatement } from './content/story'
 import { SiteFooter } from './SiteFooter'
 import { ClassCalendar } from './ClassCalendar'
@@ -55,9 +55,7 @@ export function YogaPage({ ready, onNavigate }: Props) {
       <section className="page-pad-x pb-14 pt-28 sm:pb-20 sm:pt-36">
         <div className="mx-auto max-w-[1120px]">
           <Statement {...yogaStatement} ready={ready} />
-          <ReadyReveal ready={ready} delay={0.6} y={36} amount={0.05} className="mt-9 sm:mt-12">
-            <Painting look="yoga" />
-          </ReadyReveal>
+          <HeroPainting look="yoga" ready={ready} delay={0.6} className="mt-9 sm:mt-12" />
         </div>
       </section>
 

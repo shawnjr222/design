@@ -146,10 +146,10 @@ function start(canvas: HTMLCanvasElement, tones: string[], calm: boolean) {
   }
 
   const size = () => {
-    const r = canvas.getBoundingClientRect()
+    // Its size in the layout, not on screen, so an opening that scales it does not change the paint.
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-    canvas.width = Math.max(2, Math.round(r.width * dpr))
-    canvas.height = Math.max(2, Math.round(r.height * dpr))
+    canvas.width = Math.max(2, Math.round(canvas.clientWidth * dpr))
+    canvas.height = Math.max(2, Math.round(canvas.clientHeight * dpr))
     asp = canvas.width / canvas.height
     draw(0)
   }

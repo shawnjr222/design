@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import {
   AnimatePresence,
-  animate,
   motion,
   useReducedMotion,
 } from 'framer-motion'
@@ -12,11 +11,11 @@ import { applyNotFoundSeo, applySeo, normalizePath, routeForPath } from './lib/s
 import type { RouteKey } from './lib/seo'
 import { preloadSiteAssets } from './lib/preload'
 import { settleAfter } from './lib/settled'
-import { IntroName } from './IntroName'
 import { CornerNav } from './CornerNav'
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
-const INTRO_ANIM_MS = 900
+/** When the menu and words start to arrive: as the painting steps back into its frame (HeroPainting). */
+const OPENING_MS = 1500
 
 /** About used to be a page. Its old address, with ?for=yoga for the other side, opens the window over that page instead. */
 function askedForAbout() {
@@ -29,124 +28,8 @@ function currentRoute(): RouteKey | null {
   return routeForPath(window.location.pathname)
 }
 
-function Intro({
-  onComplete,
-  reduceMotion,
-}: {
-  onComplete: () => void
-  reduceMotion: boolean
-}) {
-  const [progress, setProgress] = useState(0)
-  const [progressExact, setProgressExact] = useState(0)
-  const [loading, setLoading] = useState(false)
-  const assetsReady = useRef(false)
-  const animReady = useRef(false)
-  const choreoDone = useRef(false)
-  const finished = useRef(false)
-  const onCompleteRef = useRef(onComplete)
-  onCompleteRef.current = onComplete
-
-  const tryFinish = () => {
-    if (finished.current) return
-    if (!assetsReady.current || !animReady.current || !choreoDone.current) return
-    finished.current = true
-    // Brief hold at 100%, then AnimatePresence runs the exit fade.
-    window.setTimeout(() => onCompleteRef.current(), reduceMotion ? 0 : 80)
-  }
-
-  useEffect(() => {
-    let cancelled = false
-
-    preloadSiteAssets()
-      .catch(() => undefined)
-      .then(() => {
-        if (cancelled) return
-        assetsReady.current = true
-        if (reduceMotion) {
-          animReady.current = true
-          choreoDone.current = true
-        }
-        tryFinish()
-      })
-
-    // Never leave the loader stuck if something hangs.
-    const failsafe = window.setTimeout(() => {
-      if (cancelled) return
-      assetsReady.current = true
-      animReady.current = true
-      choreoDone.current = true
-      tryFinish()
-    }, 4000)
-
-    return () => {
-      cancelled = true
-      window.clearTimeout(failsafe)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduceMotion])
-
-  useEffect(() => {
-    if (reduceMotion) return
-
-    const start = window.setTimeout(() => setLoading(true), 50)
-    return () => window.clearTimeout(start)
-  }, [reduceMotion])
-
-  useEffect(() => {
-    if (!loading || reduceMotion) return
-
-    const controls = animate(0, 100, {
-      duration: INTRO_ANIM_MS / 1000,
-      ease: [0.45, 0.05, 0.55, 0.95],
-      onUpdate: (value) => {
-        setProgressExact(value)
-        setProgress(Math.round(value))
-      },
-      onComplete: () => {
-        animReady.current = true
-        tryFinish()
-      },
-    })
-
-    return () => {
-      controls.stop()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, reduceMotion])
-
-  if (reduceMotion) return null
-
-  const fill = Math.min(Math.max(progressExact, 0), 100)
-
-  return (
-    <motion.div
-      key="intro"
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[var(--bg)] text-[var(--ink)]"
-      initial={{ opacity: 1 }}
-      animate={{ opacity: 1 }}
-      exit={{
-        opacity: 0,
-        transition: {
-          duration: 0.55,
-          ease: [0.22, 1, 0.36, 1],
-        },
-      }}
-    >
-      <IntroName
-        fill={fill}
-        progress={progress}
-        onDone={() => {
-          choreoDone.current = true
-          tryFinish()
-        }}
-      />
-    </motion.div>
-  )
-}
-
 function App() {
   const reduceMotion = useReducedMotion() ?? false
-  const [introDone, setIntroDone] = useState(reduceMotion)
   const [ready, setReady] = useState(reduceMotion)
   const [route, setRoute] = useState<RouteKey | null>(currentRoute)
   const [openAbout] = useState(askedForAbout)
@@ -183,43 +66,43 @@ function App() {
     document.documentElement.dataset.page = route === '/yoga/' ? 'yoga' : 'design'
   }, [route])
 
+  // The painting opens the page at once. The words wait for it, and for their typeface.
   useEffect(() => {
-    if (!introDone) return
-    // Start content fade-in partway through the intro's exit.
-    const t = window.setTimeout(() => setReady(true), reduceMotion ? 0 : 180)
-    return () => window.clearTimeout(t)
-  }, [introDone, reduceMotion])
+    if (ready) return
+    let gone = false
+    const opening = new Promise((resolve) => window.setTimeout(resolve, route ? OPENING_MS : 0))
+    void Promise.all([preloadSiteAssets(), opening]).then(() => {
+      if (!gone) setReady(true)
+    })
+    return () => {
+      gone = true
+    }
+    // Only the first load has an opening.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // The statement and painting take about a second and a half to arrive.
   useEffect(() => {
     if (ready) settleAfter(1600)
   }, [ready])
 
-  useEffect(() => {
-    if (introDone) {
-      document.body.style.overflow = ''
-      return
-    }
+  // The opening plays at the top of the page, and the page holds still until the words start.
+  useLayoutEffect(() => {
+    if (ready) return
+    const { scrollRestoration } = window.history
+    window.history.scrollRestoration = 'manual'
+    window.scrollTo(0, 0)
     document.body.style.overflow = 'hidden'
     return () => {
+      window.history.scrollRestoration = scrollRestoration
       document.body.style.overflow = ''
     }
-  }, [introDone])
+  }, [ready])
 
   return (
     <>
       <div className="ambient" aria-hidden />
       <div className="noise" aria-hidden />
-
-      <AnimatePresence>
-        {!introDone && (
-          <Intro
-            key="intro"
-            reduceMotion={reduceMotion}
-            onComplete={() => setIntroDone(true)}
-          />
-        )}
-      </AnimatePresence>
 
       <div className="relative z-10 min-h-screen text-[var(--ink)]">
         <CornerNav
@@ -235,7 +118,7 @@ function App() {
         >
           <motion.div
             key={route ?? '404'}
-            initial={{ opacity: 0, y: 20 }}
+            initial={ready ? { opacity: 0, y: 20 } : false}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.45, ease }}
