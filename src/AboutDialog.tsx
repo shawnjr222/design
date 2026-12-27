@@ -35,6 +35,8 @@ export function AboutDialog({ side, open, onClose }: { side: 'design' | 'yoga'; 
     const dialog = ref.current
     if (!open || !dialog) return
     dialog.showModal()
+    // Start on the window itself. Left alone, the browser picks the X and outlines it.
+    dialog.focus({ preventScroll: true })
     document.body.style.overflow = 'hidden'
     return () => {
       window.clearTimeout(leaving.current)
@@ -56,6 +58,7 @@ export function AboutDialog({ side, open, onClose }: { side: 'design' | 'yoga'; 
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       aria-label="About Shawn Jr"
       className="about-dialog"
       onCancel={(e) => {

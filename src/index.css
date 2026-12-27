@@ -300,6 +300,9 @@ body {
   color: var(--ink);
   pointer-events: auto;
 }
+:root[data-page] .about-dialog:focus-visible {
+  outline: none;
+}
 .about-dialog[open] {
   display: flex;
   align-items: center;
