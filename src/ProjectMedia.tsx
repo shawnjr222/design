@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Lottie, LottieSubscription, type LottieHandle } from 'lottie-react'
 import { usePassed } from './usePassed'
-import { getCachedLottie, getCachedVideo } from './lib/preload'
+import { settled } from './lib/settled'
 
 type Props = {
   src: string
@@ -25,10 +24,6 @@ const PLAY_DELAY_MS = 0
 
 const landHidden = { opacity: 0, scale: 0.94 }
 const landVisible = { opacity: 1, scale: 1 }
-
-function isLottie(src: string) {
-  return /\.json(\?.*)?$/i.test(src)
-}
 
 function isVideo(src: string) {
   return /\.(mp4|webm|mov)(\?.*)?$/i.test(src)
@@ -117,10 +112,6 @@ export function ProjectMedia({
   revealDelay = 0,
 }: Props) {
   const gate = { peek, reveal, revealDelay }
-  if (isLottie(src)) {
-    return <LottieMedia src={src} alt={alt} loop={loop} className={className} {...gate} />
-  }
-
   if (isVideo(src)) {
     return <VideoMedia src={src} alt={alt} loop={loop} className={className} {...gate} />
   }
@@ -137,75 +128,6 @@ export function ProjectMedia({
       viewport={{ once: true, amount: 0.45 }}
       transition={landTransition}
     />
-  )
-}
-
-function LottieMedia({
-  src,
-  alt,
-  loop,
-  className,
-  peek,
-  reveal,
-  revealDelay,
-}: {
-  src: string
-  alt: string
-  loop: boolean
-  className?: string
-  peek: boolean
-  reveal: boolean
-  revealDelay: number
-}) {
-  const lottieRef = useRef<LottieHandle>(null)
-  const cached = getCachedLottie(src)
-  const [ready, setReady] = useState(Boolean(cached))
-  const { ref, revealed, passed, inView } = useNearViewport(peek)
-  const startedRef = useRef(false)
-  const show = ready && revealed && reveal
-
-  useEffect(() => {
-    if (!show) return
-    const handle = lottieRef.current
-    if (!handle) return
-
-    if (!loop) {
-      if (startedRef.current) return
-      startedRef.current = true
-      handle.stop()
-      handle.play()
-      return
-    }
-
-    if (inView) handle.play()
-    else handle.pause()
-  }, [show, inView, loop])
-
-  return (
-    <motion.div
-      ref={ref}
-      className={`${className ?? ''} origin-center overflow-hidden rounded-[1rem]`}
-      initial={landHidden}
-      animate={show ? landVisible : landHidden}
-      transition={passed ? { duration: 0 } : { ...landTransition, delay: revealDelay }}
-    >
-      <Lottie
-        lottieRef={lottieRef}
-        src={cached ?? src}
-        loop={loop}
-        autoplay={false}
-        aria-label={alt}
-        className="h-full w-full"
-        style={{ width: '100%', height: '100%' }}
-        rendererSettings={{
-          preserveAspectRatio: 'xMidYMid slice',
-        }}
-        subscriptions={{
-          [LottieSubscription.ready]: () => setReady(true),
-          [LottieSubscription.error]: () => setReady(true),
-        }}
-      />
-    </motion.div>
   )
 }
 
@@ -226,9 +148,25 @@ function VideoMedia({
   reveal: boolean
   revealDelay: number
 }) {
-  const cachedSrc = getCachedVideo(src)
   const { ref, revealed, passed, inView } = useNearViewport(peek)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [near, setNear] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+
+  // Downloads wait for the opening to finish, then start about a screen and a half ahead, so clips are ready on arrival.
+  useEffect(() => {
+    const node = ref.current
+    if (!node || near) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '150% 0px' })
+    let gone = false
+    void settled.then(() => {
+      if (!gone) io.observe(node)
+    })
+    return () => {
+      gone = true
+      io.disconnect()
+    }
+  }, [ref, near])
 
   // Safari decides whether a video may autoplay from its muted attribute, and React only sets the property
   useEffect(() => {
@@ -246,6 +184,7 @@ function VideoMedia({
     const video = videoRef.current
     if (!video) return
     const paint = () => {
+      setLoaded(true)
       if (video.paused && video.currentTime === 0) {
         try {
           video.currentTime = 0.01
@@ -342,18 +281,18 @@ function VideoMedia({
       ref={ref}
       className={`${className ?? ''} origin-center overflow-hidden rounded-[1rem]`}
       initial={landHidden}
-      animate={revealed && reveal ? landVisible : landHidden}
+      animate={revealed && reveal && loaded ? landVisible : landHidden}
       transition={passed ? { duration: 0 } : { ...landTransition, delay: revealDelay }}
     >
       <video
         ref={videoRef}
-        src={cachedSrc ?? src}
+        src={src}
         aria-label={alt}
         className="h-full w-full object-cover"
         muted
         playsInline
         loop={loop}
-        preload="auto"
+        preload={near ? 'auto' : 'none'}
         autoPlay={false}
       />
     </motion.div>

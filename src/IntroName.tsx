@@ -10,11 +10,11 @@ const INSET = 3
 
 /* Timing, in seconds */
 /** The outline starts drawing almost straight away. */
-const DRAW_START = 0.15
-const DRAW_SECONDS = 1.1
+const DRAW_START = 0.05
+const DRAW_SECONDS = 0.7
 /** A short beat between the outline being complete and the fill starting. */
-const BEAT = 0.08
-const FILL_SECONDS = 0.6
+const BEAT = 0.04
+const FILL_SECONDS = 0.35
 
 type Prepared = {
   /** Outline loops, resampled to evenly spaced points: [x0, y0, x1, y1, ...]. */

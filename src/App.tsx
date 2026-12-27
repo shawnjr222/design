@@ -11,11 +11,12 @@ import { NotFoundPage } from './NotFoundPage'
 import { applyNotFoundSeo, applySeo, normalizePath, routeForPath } from './lib/seo'
 import type { RouteKey } from './lib/seo'
 import { preloadSiteAssets } from './lib/preload'
+import { settleAfter } from './lib/settled'
 import { IntroName } from './IntroName'
 import { CornerNav } from './CornerNav'
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
-const INTRO_ANIM_MS = 1500
+const INTRO_ANIM_MS = 900
 
 /** About used to be a page. Its old address, with ?for=yoga for the other side, opens the window over that page instead. */
 function askedForAbout() {
@@ -50,7 +51,7 @@ function Intro({
     if (!assetsReady.current || !animReady.current || !choreoDone.current) return
     finished.current = true
     // Brief hold at 100%, then AnimatePresence runs the exit fade.
-    window.setTimeout(() => onCompleteRef.current(), reduceMotion ? 0 : 300)
+    window.setTimeout(() => onCompleteRef.current(), reduceMotion ? 0 : 80)
   }
 
   useEffect(() => {
@@ -75,7 +76,7 @@ function Intro({
       animReady.current = true
       choreoDone.current = true
       tryFinish()
-    }, 9000)
+    }, 4000)
 
     return () => {
       cancelled = true
@@ -87,7 +88,7 @@ function Intro({
   useEffect(() => {
     if (reduceMotion) return
 
-    const start = window.setTimeout(() => setLoading(true), 300)
+    const start = window.setTimeout(() => setLoading(true), 50)
     return () => window.clearTimeout(start)
   }, [reduceMotion])
 
@@ -126,7 +127,7 @@ function Intro({
       exit={{
         opacity: 0,
         transition: {
-          duration: 0.8,
+          duration: 0.55,
           ease: [0.22, 1, 0.36, 1],
         },
       }}
@@ -184,10 +185,15 @@ function App() {
 
   useEffect(() => {
     if (!introDone) return
-    // Start content fade-in mid-way through the ~1s intro exit.
-    const t = window.setTimeout(() => setReady(true), reduceMotion ? 0 : 280)
+    // Start content fade-in partway through the intro's exit.
+    const t = window.setTimeout(() => setReady(true), reduceMotion ? 0 : 180)
     return () => window.clearTimeout(t)
   }, [introDone, reduceMotion])
+
+  // The statement and painting take about a second and a half to arrive.
+  useEffect(() => {
+    if (ready) settleAfter(1600)
+  }, [ready])
 
   useEffect(() => {
     if (introDone) {

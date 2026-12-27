@@ -10,8 +10,6 @@ export type Project = {
   alt: string
   /** Loop video/Lottie media. Defaults to false (play once). */
   loop?: boolean
-  /** Download this video completely during the intro (blocks the loader) instead of warming it in the background. */
-  eagerLoad?: boolean
 }
 
 export const projects: Project[] = [
@@ -26,7 +24,6 @@ export const projects: Project[] = [
     image: '/assets/gradient-sports.mp4',
     alt: 'Gradient Sports consumer and B2B product design for fans, clubs and media',
     loop: true,
-    eagerLoad: true,
   },
   {
     id: 3,

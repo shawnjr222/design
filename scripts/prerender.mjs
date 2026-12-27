@@ -160,7 +160,12 @@ try {
       const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
       await page.goto(`http://localhost:${port}${path}`, { waitUntil: 'domcontentloaded' })
       await page.waitForSelector('#root h1', { state: 'attached', timeout: 15000 })
-      const inner = await page.evaluate(() => document.getElementById('root').innerHTML)
+      // The snapshot is only read by crawlers and replaced when the app starts, so it must not start any downloads.
+      const inner = await page.evaluate(() => {
+        const root = document.getElementById('root').cloneNode(true)
+        root.querySelectorAll('video').forEach((v) => v.setAttribute('preload', 'none'))
+        return root.innerHTML
+      })
       await page.close()
       if (!inner || inner.length < 200) throw new Error(`empty snapshot for ${path}`)
       const html = pages[path].replace('<div id="root"></div>', `<div id="root">${inner}</div>`)
