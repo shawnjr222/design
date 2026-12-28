@@ -8,7 +8,7 @@ export const yogaContent = {
   ],
   /** The footer's "Current read" column. */
   reading: [
-    { label: 'The Upanishads', href: 'https://archive.org/details/upanishads01ml/page/n7/mode/2up' },
+    { label: 'Yoga of the Subtle Body', href: 'https://www.penguinrandomhouse.com/books/231532/yoga-of-the-subtle-body-by-tias-little/' },
   ],
   teachers: [
     { label: 'Martin Scott', href: 'https://www.martinyoga.com' },
