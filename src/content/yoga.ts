@@ -19,6 +19,13 @@ export const yogaContent = {
   about: {
     title: 'Equanimity of mind is Yoga',
     photo: '/assets/yoga-about.jpg',
-    bio: "Shawn Jr offers classes rooted in breath, self-awareness, and equanimity. As a 500 RYT, Shawn teaches with the aim of helping students feel more connected, calm, and resilient. He honors the traditional foundations of yoga while staying attuned to the needs of today's students.",
+    /** Plain text, with a link or a book title where one is needed. */
+    bio: [
+      "Shawn Jr completed Folk's 200 and 300 hour trainings with lead instructor ",
+      { text: 'Martin Scott', href: 'https://www.martinyoga.com' },
+      '. The program was heavily influenced by ',
+      { text: 'The Heart of Yoga', title: true },
+      " by T.K.V. Desikachar, who carried forward the teachings of his father, Tirumalai Krishnamacharya. Shawn's classes are rooted in breath, self-awareness, and equanimity, meeting students where they are in their practice.",
+    ] as (string | { text: string; href?: string; title?: boolean })[],
   },
 }

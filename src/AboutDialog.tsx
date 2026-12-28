@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { ArrowSlide } from './ArrowSlide'
 import { aboutBio, aboutTitle } from './content/about'
 import { portfolioMailto } from './content/contact'
@@ -6,7 +6,7 @@ import { yogaContent } from './content/yoga'
 
 type Link = { label: string; href: string }
 
-const SIDES: Record<'design' | 'yoga', { title: string; bio: string; columns: { label: string; links: Link[] }[] }> = {
+const SIDES: Record<'design' | 'yoga', { title: string; bio: ReactNode; columns: { label: string; links: Link[] }[] }> = {
   design: {
     title: aboutTitle,
     bio: aboutBio,
@@ -17,7 +17,15 @@ const SIDES: Record<'design' | 'yoga', { title: string; bio: string; columns: { 
   },
   yoga: {
     title: yogaContent.about.title,
-    bio: yogaContent.about.bio,
+    bio: yogaContent.about.bio.map((part) => {
+      if (typeof part === 'string') return part
+      if (part.title) return <cite key={part.text}>{part.text}</cite>
+      return (
+        <a key={part.text} href={part.href} target="_blank" rel="noopener noreferrer" className="border-b border-[var(--ink)]">
+          {part.text}
+        </a>
+      )
+    }),
     columns: [
       { label: 'Teaching at', links: yogaContent.teaching.map((s) => ({ label: s.label, href: s.href })) },
       { label: 'Elsewhere', links: [{ label: 'Instagram', href: yogaContent.instagram }] },
