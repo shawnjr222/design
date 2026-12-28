@@ -101,7 +101,6 @@ function App() {
 
   return (
     <>
-      <div className="ambient" aria-hidden />
       <div className="noise" aria-hidden />
 
       <div className="relative z-10 min-h-screen text-[var(--ink)]">

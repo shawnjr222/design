@@ -26,7 +26,9 @@ function Opening({ look, className }: Pick<Props, 'look'> & { className: string 
     if (!frame || !box) return
     const { width, height, left, top } = frame.getBoundingClientRect()
     const vw = document.documentElement.clientWidth
-    const vh = window.innerHeight
+    // Phone browsers float their controls over the page, so there the painting reaches the bottom of the screen itself.
+    const phone = window.matchMedia('(pointer: coarse)').matches
+    const vh = phone ? Math.max(window.innerHeight, window.screen.height) : window.innerHeight
     const middle = `translate3d(${vw / 2 - (left + width / 2)}px, ${vh / 2 - (top + height / 2)}px, 0)`
     // A little larger than the screen, so its rounded corners stay out of sight.
     const cover = Math.max((vw + 90) / width, (vh + 90) / height)

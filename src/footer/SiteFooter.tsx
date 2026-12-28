@@ -37,6 +37,25 @@ export function SiteFooter({ mode }: { mode: Mode }) {
     }
   }, [])
 
+  // No bounce at the end of the page, on any device, so what is behind the footer never shows. Elsewhere it stays, for
+  // pull to refresh.
+  useEffect(() => {
+    const el = foot.current
+    if (!el) return
+    const { style } = document.documentElement
+    const io = new IntersectionObserver(
+      ([e]) => {
+        style.overscrollBehaviorY = e.isIntersecting ? 'none' : ''
+      },
+      { rootMargin: '0px 0px 100%' },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      style.overscrollBehaviorY = ''
+    }
+  }, [])
+
   useArrival(foot, (p) => {
     if (!words.current || !name.current) return
     ;[...name.current.children].forEach((letter, i) => {
@@ -48,23 +67,26 @@ export function SiteFooter({ mode }: { mode: Mode }) {
     words.current.style.transform = `translate3d(0, ${((1 - read) * 40).toFixed(2)}px, 0)`
   })
 
-  // It is always "on screen" behind the page, so the browser won't scroll to a link someone tabs to. This does.
+  // Tabbing to a link brings the whole footer into view, not just that line of it.
   const reveal = (e: FocusEvent) => {
     if (behind && e.target.matches(':focus-visible')) foot.current?.scrollIntoView({ block: 'end' })
   }
 
+  // Only the words are pinned. iPhone Safari tints the strip under its controls to match any color pinned to the bottom of
+  // the screen, seen or not, and never lets go of it. So the color scrolls with the footer, and the pinned part only
+  // carries a piece that starts just below the screen, which fills that strip.
   return (
     <footer
       ref={foot}
       onFocus={reveal}
       className="relative text-[#f3f3f1] [&_:focus-visible]:!outline-white"
-      style={{ height: behind ?? undefined, clipPath: 'inset(0)' }}
+      style={{ height: behind ?? undefined, clipPath: 'inset(0 0 -100vh)', background: tone.deep }}
     >
       <div
         ref={inner}
         className={`page-pad-x inset-x-0 bottom-0 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-24 sm:pt-32 ${behind ? 'fixed' : 'relative'}`}
-        style={{ background: tone.deep }}
       >
+        {behind && <div aria-hidden className="absolute inset-x-0 top-full h-40" style={{ background: tone.deep }} />}
         <div className="mx-auto max-w-[1120px]">
           <div ref={words} className="grid gap-x-6 gap-y-10 md:grid-cols-2">
             <a
