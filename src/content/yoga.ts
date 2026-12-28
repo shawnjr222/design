@@ -10,11 +10,6 @@ export const yogaContent = {
   reading: [
     { label: 'Yoga of the Subtle Body', href: 'https://www.penguinrandomhouse.com/books/231532/yoga-of-the-subtle-body-by-tias-little/' },
   ],
-  teachers: [
-    { label: 'Martin Scott', href: 'https://www.martinyoga.com' },
-    { label: 'Ro Grace', href: 'https://youropeah.wixsite.com/europagrace' },
-    { label: 'Saeeda Hafiz', href: 'https://www.saeedahafiz.com' },
-  ],
   instagram: 'https://www.instagram.com/shawnjr.yoga',
   about: {
     title: 'Equanimity of mind is Yoga',

@@ -1,5 +1,5 @@
 import { aboutReference } from '../content/about'
-import { portfolioMailto } from '../content/contact'
+import { portfolioMailto, privateSessionMailto } from '../content/contact'
 import { yogaContent } from '../content/yoga'
 
 export type Mode = 'design' | 'yoga'
@@ -18,7 +18,7 @@ export const LINKS: Record<Mode, Side> = {
   yoga: {
     lead: { label: 'Instagram', href: yogaContent.instagram },
     groups: [
-      { title: 'Guided by', links: yogaContent.teachers },
+      { title: 'Practice with me', links: [{ label: 'Book a private session', href: privateSessionMailto }] },
       { title: 'Current read', links: yogaContent.reading },
     ],
   },

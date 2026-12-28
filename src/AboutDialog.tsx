@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { ArrowSlide } from './ArrowSlide'
 import { aboutBio, aboutTitle } from './content/about'
-import { portfolioMailto } from './content/contact'
+import { portfolioMailto, privateSessionMailto } from './content/contact'
 import { yogaContent } from './content/yoga'
 
 type Link = { label: string; href: string }
@@ -31,7 +31,7 @@ const SIDES: Record<'design' | 'yoga', { title: string; bio: ReactNode; columns:
     }),
     columns: [
       { label: 'Teaching at', links: yogaContent.teaching.map((s) => ({ label: s.label, href: s.href })) },
-      { label: 'Elsewhere', links: [{ label: 'Instagram', href: yogaContent.instagram }] },
+      { label: 'Practice with me', links: [{ label: 'Book a private session', href: privateSessionMailto }] },
     ],
   },
 }
