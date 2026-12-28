@@ -3,8 +3,8 @@ export const yogaContent = {
   headline: 'Shawn Jr teaches yoga with presence and care',
   teaching: [
     { label: 'Folk', href: 'https://folksf.com/' },
-    { label: 'Arise', href: 'https://www.arise.yoga/' },
     { label: 'HAUM', href: 'https://www.haumstudios.com/' },
+    { label: 'Arise', href: 'https://www.arise.yoga/' },
   ],
   /** The footer's "Current read" column. */
   reading: [
