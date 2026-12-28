@@ -126,9 +126,9 @@ function App() {
             {route === null ? (
               <NotFoundPage onNavigate={navigate} />
             ) : route === '/yoga/' ? (
-              <YogaPage ready={ready} onNavigate={navigate} />
+              <YogaPage ready={ready} />
             ) : (
-              <DesignPage ready={ready} onNavigate={navigate} />
+              <DesignPage ready={ready} />
             )}
           </motion.div>
         </AnimatePresence>

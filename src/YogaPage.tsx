@@ -6,17 +6,16 @@ import {
 import { Statement } from './Statement'
 import { HeroPainting } from './HeroPainting'
 import { yogaStatement } from './content/story'
-import { SiteFooter } from './SiteFooter'
+import { SiteFooter } from './footer/SiteFooter'
 import { ClassCalendar } from './ClassCalendar'
 import { ReadyReveal } from './ReadyReveal'
 
 
 type Props = {
   ready: boolean
-  onNavigate?: (path: string) => void
 }
 
-export function YogaPage({ ready, onNavigate }: Props) {
+export function YogaPage({ ready }: Props) {
   const [classes, setClasses] = useState<YogaClass[]>([])
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
 
@@ -86,7 +85,7 @@ export function YogaPage({ ready, onNavigate }: Props) {
         </ReadyReveal>
       </section>
 
-      <SiteFooter mode="yoga" onNavigate={onNavigate} />
+      <SiteFooter mode="yoga" />
     </>
   )
 }

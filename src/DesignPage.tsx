@@ -1,7 +1,7 @@
 import { ProjectMedia } from './ProjectMedia'
 import { ReadyReveal } from './ReadyReveal'
 import { HeroPainting } from './HeroPainting'
-import { SiteFooter } from './SiteFooter'
+import { SiteFooter } from './footer/SiteFooter'
 import { Statement } from './Statement'
 import { designStatement } from './content/story'
 import { projects } from './content/projects'
@@ -49,7 +49,7 @@ function Cards({ title, items, ready }: { title: string; items: Project[]; ready
 }
 
 /** Design only: what I use design for, a painting to play with, then roles and projects as matching cards. */
-export function DesignPage({ ready, onNavigate }: { ready: boolean; onNavigate: (path: string) => void }) {
+export function DesignPage({ ready }: { ready: boolean }) {
   return (
     <>
       <section className="page-pad-x pb-9 pt-28 sm:pb-12 sm:pt-36">
@@ -62,7 +62,7 @@ export function DesignPage({ ready, onNavigate }: { ready: boolean; onNavigate: 
       </section>
       <Cards title="Roles" items={ROLES} ready={ready} />
       <Cards title="Projects" items={PROJECTS} ready={ready} />
-      <SiteFooter mode="design" onNavigate={onNavigate} />
+      <SiteFooter mode="design" />
     </>
   )
 }
