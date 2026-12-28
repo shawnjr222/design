@@ -21,8 +21,11 @@ const SIDES: Record<'design' | 'yoga', { title: string; bio: ReactNode; columns:
       if (typeof part === 'string') return part
       if (part.title) return <cite key={part.text}>{part.text}</cite>
       return (
-        <a key={part.text} href={part.href} target="_blank" rel="noopener noreferrer" className="border-b border-[var(--ink)]">
+        <a key={part.text} href={part.href} target="_blank" rel="noopener noreferrer" className="group whitespace-nowrap border-b border-[var(--ink)] font-medium">
           {part.text}
+          <span className="ml-1.5 inline-block align-[-0.1em]">
+            <ArrowSlide />
+          </span>
         </a>
       )
     }),
