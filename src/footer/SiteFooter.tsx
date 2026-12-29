@@ -6,16 +6,13 @@ import { LINKS } from './links'
 import type { FooterLink, Mode } from './links'
 import { ease, useArrival } from './useArrival'
 
-/** The deepest color of each page's painting, and a quiet tone for small text on it. */
-const TONES = {
-  design: { deep: '#1f3f56', quiet: '#b4c5cc' },
-  yoga: { deep: '#1a4a3e', quiet: '#b5c9c0' },
-}
+/** The footer's black, and a quiet gray for small text on it. The same on both pages. */
+const BLACK = '#222222'
+const QUIET = '#b9b9b6'
 const out = ({ href }: FooterLink) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})
 
 /** The footer waits behind the page. The page lifts off it, and the letters stand up one by one. */
 export function SiteFooter({ mode }: { mode: Mode }) {
-  const tone = TONES[mode]
   const { lead, groups } = LINKS[mode]
   const foot = useRef<HTMLElement>(null)
   const inner = useRef<HTMLDivElement>(null)
@@ -80,13 +77,13 @@ export function SiteFooter({ mode }: { mode: Mode }) {
       ref={foot}
       onFocus={reveal}
       className="relative text-[#f3f3f1] [&_:focus-visible]:!outline-white"
-      style={{ height: behind ?? undefined, clipPath: 'inset(0 0 -100vh)', background: tone.deep }}
+      style={{ height: behind ?? undefined, clipPath: 'inset(0 0 -100vh)', background: BLACK }}
     >
       <div
         ref={inner}
         className={`page-pad-x inset-x-0 bottom-0 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-24 sm:pt-32 ${behind ? 'fixed' : 'relative'}`}
       >
-        {behind && <div aria-hidden className="absolute inset-x-0 top-full h-40" style={{ background: tone.deep }} />}
+        {behind && <div aria-hidden className="absolute inset-x-0 top-full h-40" style={{ background: BLACK }} />}
         <div className="mx-auto max-w-[1120px]">
           <div ref={words} className="grid gap-x-6 gap-y-10 md:grid-cols-2">
             <a
@@ -102,7 +99,7 @@ export function SiteFooter({ mode }: { mode: Mode }) {
             <div className="grid grid-cols-2 gap-x-6">
               {groups.map((g) => (
                 <nav key={g.title} aria-label={g.title}>
-                  <p className="mb-2.5 text-[12px] uppercase tracking-[0.14em]" style={{ color: tone.quiet }}>
+                  <p className="mb-2.5 text-[12px] uppercase tracking-[0.14em]" style={{ color: QUIET }}>
                     {g.title}
                   </p>
                   <ul className="grid justify-items-start">
@@ -123,7 +120,7 @@ export function SiteFooter({ mode }: { mode: Mode }) {
               <path key={l.char} transform={`translate(${l.x} 0)`} d={l.path} />
             ))}
           </svg>
-          <div className="flex items-baseline justify-between gap-4 text-[13px]" style={{ color: tone.quiet }}>
+          <div className="flex items-baseline justify-between gap-4 text-[13px]" style={{ color: QUIET }}>
             <p>© 2026 Shawn Jr</p>
             <p>Made with 🤍</p>
           </div>
