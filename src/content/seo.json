@@ -32,6 +32,7 @@
     "/": {
       "title": "Shawn Jr • Design",
       "description": "Product designer with 8+ years based in San Francisco, CA",
+      "ogImage": "/og-design.png",
       "type": "website",
       "label": "Home"
     },

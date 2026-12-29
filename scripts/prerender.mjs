@@ -55,7 +55,7 @@ function seoBlock(path, { noindex = false, title, description } = {}) {
   const t = title ?? r.title
   const d = description ?? r.description
   const url = `${seo.site}${path}`
-  const img = `${seo.site}${seo.ogImage}`
+  const img = `${seo.site}${r.ogImage ?? seo.ogImage}`
   return `<!-- seo:start (replaced per page by scripts/prerender.mjs) -->
     <title>${esc(t)}</title>
     <meta name="description" content="${esc(d)}" />
