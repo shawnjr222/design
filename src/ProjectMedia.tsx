@@ -22,15 +22,15 @@ const landTransition = { duration: 1, ease: landEase }
 /** Extra hold once the asset qualifies as in view, before it reveals. None: it reveals straight away. */
 const PLAY_DELAY_MS = 0
 
-const landHidden = { opacity: 0, scale: 0.94 }
-const landVisible = { opacity: 1, scale: 1 }
+const landHidden = { opacity: 0 }
+const landVisible = { opacity: 1 }
 
 function isVideo(src: string) {
   return /\.(mp4|webm|mov)(\?.*)?$/i.test(src)
 }
 
 /**
- * `revealed` fires once (drives fade + scale-in).
+ * `revealed` fires once (drives the fade-in).
  * `inView` updates continuously (for pausing loop media only).
  */
 function useNearViewport(peek = false) {
@@ -122,7 +122,7 @@ export function ProjectMedia({
       alt={alt}
       decoding="async"
       fetchPriority={priority ? 'high' : 'low'}
-      className={`${className ?? ''} origin-center overflow-hidden rounded-[1rem]`}
+      className={`${className ?? ''} overflow-hidden rounded-[1rem]`}
       initial={landHidden}
       whileInView={landVisible}
       viewport={{ once: true, amount: 0.45 }}
@@ -279,7 +279,7 @@ function VideoMedia({
   return (
     <motion.div
       ref={ref}
-      className={`${className ?? ''} origin-center overflow-hidden rounded-[1rem]`}
+      className={`${className ?? ''} overflow-hidden rounded-[1rem]`}
       initial={landHidden}
       animate={revealed && reveal && loaded ? landVisible : landHidden}
       transition={passed ? { duration: 0 } : { ...landTransition, delay: revealDelay }}
