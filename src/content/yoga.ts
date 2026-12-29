@@ -16,8 +16,10 @@ export const yogaContent = {
     photo: '/assets/yoga-about.jpg',
     /** Plain text, with a link or a book title where one is needed. */
     bio: [
-      "Shawn Jr completed Folk's 200 and 300 hour trainings with lead instructor ",
+      "Shawn Jr completed Folk's 200 and 300 hour trainings with lead instructors ",
       { text: 'Martin Scott', href: 'https://www.martinyoga.com' },
+      ' and ',
+      { text: 'Ro Grace', href: 'https://youropeah.wixsite.com/europagrace' },
       ". Folk's program was heavily influenced by ",
       { text: 'The Heart of Yoga', title: true },
       " by T.K.V. Desikachar, who carried forward the teachings of his father, Tirumalai Krishnamacharya. Shawn's classes are rooted in breath, self-awareness, and meeting students where they are in their practice.",
