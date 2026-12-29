@@ -21,7 +21,7 @@ const SIDES: Record<'design' | 'yoga', { title: string; bio: ReactNode; columns:
       if (typeof part === 'string') return part
       if (part.title) return <cite key={part.text}>{part.text}</cite>
       return (
-        <a key={part.text} href={part.href} target="_blank" rel="noopener noreferrer" className="group whitespace-nowrap border-b border-[var(--ink)] font-medium">
+        <a key={part.text} href={part.href} target="_blank" rel="noopener noreferrer" className="group whitespace-nowrap font-medium">
           {part.text}
           <span className="ml-1.5 inline-block align-[-0.1em]">
             <ArrowSlide />
@@ -99,16 +99,15 @@ export function AboutDialog({ side, open, onClose }: { side: 'design' | 'yoga'; 
           {s.columns.map((column) => (
             <div key={column.label}>
               <h3 className="about-label mb-2.5">{column.label}</h3>
-              <ul className="grid justify-items-start gap-2">
+              <ul className="grid justify-items-start">
                 {column.links.map((l) => (
                   <li key={l.label}>
                     <a
                       href={l.href}
                       {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="group inline-flex items-center gap-1.5 border-b border-[var(--ink)] text-[16px] font-medium leading-[1.4] tracking-[-0.01em]"
+                      className="inline-block py-1 text-[16px] leading-snug transition-opacity duration-300 hover:opacity-60"
                     >
                       {l.label}
-                      <ArrowSlide />
                     </a>
                   </li>
                 ))}
