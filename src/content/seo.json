@@ -39,6 +39,7 @@
     "/yoga/": {
       "title": "Shawn Jr • Yoga",
       "description": "Yoga teacher (500 RYT) based in San Francisco, CA",
+      "ogImage": "/og-yoga.png",
       "type": "website",
       "label": "Yoga"
     }
